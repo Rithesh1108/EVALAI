@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block content %}
+<h1>{{ exam.title }}</h1>
+<p class="muted">{{ exam.subject }} &middot; {{ exam.questions|length }} questions &middot; {{ exam.total_marks }} marks</p>
+
+<div class="bulk-hint">
+  <strong>Quick upload:</strong> If you've written your answers on paper, you can photograph the pages
+  and upload them all at once here. Write the question number clearly before each answer
+  (e.g. "Q4") and EvalAI will automatically match each answer to the right question.
+  <label class="file-label">Choose Answer Sheet Photos</label>
+  <input type="file" name="bulk_images[]" form="takeExamForm" accept="image/*" multiple>
+</div>
+
+<form method="POST" enctype="multipart/form-data" id="takeExamForm">
+  {% for q in exam.questions %}
+  <div class="question-row">
+    <h3>Question {{ q.number }} <span class="muted small">({{ q.marks }} marks)</span></h3>
+    {% if q.question_text %}<p>{{ q.question_text }}</p>{% endif %}
+    {% if q.question_image %}
+      <img class="preview-img" src="{{ url_for('static', filename=q.question_image) }}">
+    {% endif %}
+
+    <label>Your Answer</label>
+    <textarea name="answer_text_{{ q.id }}" rows="3" placeholder="Type your answer here (or leave blank if uploading a photo / using quick upload above)"></textarea>
+
+    <label>Or Upload Answer Image</label>
+    <input type="file" name="answer_image_{{ q.id }}" accept="image/*">
+
+    {% if q.diagram_image %}
+    <label>Upload Your Diagram</label>
+    <input type="file" name="answer_diagram_{{ q.id }}" accept="image/*">
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn btn-primary btn-block">Submit Exam</button>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}EvalAI &mdash; Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Welcome to EvalAI</h1>
+  <p class="subtitle">AI-powered exam creation and answer evaluation</p>
+  <div class="role-cards">
+    <a class="role-card" href="{{ url_for('login', role='teacher') }}">
+      <div class="role-icon">🧑‍🏫</div>
+      <h2>Teacher Dashboard</h2>
+      <p>Create exams, upload questions &amp; answers, review AI-evaluated responses.</p>
+    </a>
+    <a class="role-card" href="{{ url_for('login', role='student') }}">
+      <div class="role-icon">🎓</div>
+      <h2>Student Dashboard</h2>
+      <p>Enter an exam link, write or upload your answers, track your performance.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

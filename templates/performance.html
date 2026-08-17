@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}My Performance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My Performance</h1>
+  <a class="btn btn-secondary" href="{{ url_for('student_dashboard') }}">&larr; Back</a>
+</div>
+
+{% if submissions %}
+<div class="chart-card">
+  <canvas id="perfChart" height="100"></canvas>
+</div>
+{% else %}
+<p class="empty-state">Write some exams to see your performance chart here.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+const chartData = {{ chart_data|tojson }};
+{% if submissions %}
+new Chart(document.getElementById('perfChart'), {
+  type: 'bar',
+  data: {
+    labels: chartData.labels,
+    datasets: [
+      { label: 'Your Score', data: chartData.scores, backgroundColor: '#6C63FF' },
+      { label: 'Max Marks', data: chartData.max_scores, backgroundColor: '#E0E0F0' }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { y: { beginAtZero: true } }
+  }
+});
+{% endif %}
+</script>
+{% endblock %}

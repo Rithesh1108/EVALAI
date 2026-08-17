@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+
+{% block title %}Submission Detail{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <h1>{{ exam.title }}</h1>
+
+        {% if is_student_view %}
+            <a class="btn btn-secondary"
+               href="{{ url_for('student_dashboard') }}">
+                &larr; Back
+            </a>
+        {% else %}
+            <a class="btn btn-secondary"
+               href="{{ url_for('exam_responses', exam_id=exam.id) }}">
+                &larr; Back
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<p class="muted">
+
+    {% if not is_student_view %}
+        {{ student.name }} ({{ student.email }}) &middot;
+    {% endif %}
+
+    Submitted
+    {{ submission.submitted_at.strftime('%d %b %Y, %I:%M %p') }}
+
+</p>
+
+
+<!-- =========================================================
+     TOTAL SCORE
+========================================================= -->
+
+<div class="score-banner">
+
+    <strong>Total Score:</strong>
+
+    {{ submission.total_score }}
+
+    /
+
+    {{ exam.total_marks }}
+
+</div>
+
+
+<!-- =========================================================
+     QUESTION-BY-QUESTION RESULTS
+========================================================= -->
+
+{% for ans in submission.answers %}
+
+<div class="answer-block">
+
+    <h3>
+        Q{{ ans.question.number }}.
+        {{ ans.question.question_text or '(Question provided as image)' }}
+    </h3>
+
+
+    <!-- Question image -->
+
+    {% if ans.question.question_image %}
+
+        <div class="result-section">
+
+            <h4>Question Image</h4>
+
+            <img
+                class="preview-img"
+                src="{{ url_for(
+                    'static',
+                    filename=ans.question.question_image
+                ) }}"
+                alt="Question image"
+            >
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         REFERENCE ANSWER / STUDENT ANSWER
+    ====================================================== -->
+
+    <div class="answer-compare">
+
+
+        <!-- REFERENCE -->
+
+        <div>
+
+            <h4>Reference Answer</h4>
+
+            {% if ans.question.answer_text %}
+
+                <p>
+                    {{ ans.question.answer_text }}
+                </p>
+
+            {% else %}
+
+                <p class="muted">
+                    No reference text available.
+                </p>
+
+            {% endif %}
+
+
+            {% if ans.question.answer_image %}
+
+                <img
+                    class="preview-img"
+                    src="{{ url_for(
+                        'static',
+                        filename=ans.question.answer_image
+                    ) }}"
+                    alt="Reference answer"
+                >
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- STUDENT -->
+
+        <div>
+
+            <h4>Student's Answer</h4>
+
+            {% if ans.answer_text %}
+
+                <p>
+                    {{ ans.answer_text }}
+                </p>
+
+            {% else %}
+
+                <p class="muted">
+                    No text detected.
+                </p>
+
+            {% endif %}
+
+
+            {% if ans.answer_image %}
+
+                <img
+                    class="preview-img"
+                    src="{{ url_for(
+                        'static',
+                        filename=ans.answer_image
+                    ) }}"
+                    alt="Student answer"
+                >
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DIAGRAM COMPARISON
+    ====================================================== -->
+
+    {% if ans.question.diagram_marks and ans.question.diagram_marks > 0 %}
+
+    <div class="result-section">
+
+        <h4>Diagram Evaluation</h4>
+
+
+        {% if ans.diagram_image %}
+
+            <div class="diagram-preview">
+
+                <div>
+
+                    <strong>Student Diagram</strong>
+
+                    <br>
+
+                    <img
+                        class="preview-img"
+                        src="{{ url_for(
+                            'static',
+                            filename=ans.diagram_image
+                        ) }}"
+                        alt="Student diagram"
+                    >
+
+                </div>
+
+
+                {% if ans.question.diagram_image %}
+
+                <div>
+
+                    <strong>Reference Diagram</strong>
+
+                    <br>
+
+                    <img
+                        class="preview-img"
+                        src="{{ url_for(
+                            'static',
+                            filename=ans.question.diagram_image
+                        ) }}"
+                        alt="Reference diagram"
+                    >
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p class="muted">
+                No diagram was submitted.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         SCORE
+    ====================================================== -->
+
+    <div class="score-line">
+
+        <strong>Question Score:</strong>
+
+        {{ ans.score }}
+
+        /
+
+        {{ ans.max_marks }}
+
+    </div>
+
+
+    <!-- =====================================================
+         SCORE BREAKDOWN
+    ====================================================== -->
+
+    <div class="score-breakdown">
+
+        {% if ans.question.text_marks and ans.question.text_marks > 0 %}
+
+            <span>
+                Theory:
+                {{ ans.question.text_marks }}
+                marks
+            </span>
+
+        {% endif %}
+
+
+        {% if ans.question.diagram_marks and ans.question.diagram_marks > 0 %}
+
+            <span>
+                Diagram:
+                {{ ans.question.diagram_marks }}
+                marks
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

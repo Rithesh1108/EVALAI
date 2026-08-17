@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Responses &mdash; {{ exam.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ exam.title }}</h1>
+  <a class="btn btn-secondary" href="{{ url_for('teacher_dashboard') }}">&larr; Back</a>
+</div>
+<p class="muted">{{ exam.subject }} &middot; {{ exam.questions|length }} questions &middot; {{ exam.total_marks }} total marks</p>
+<div class="link-box">
+  <input type="text" readonly value="{{ exam_link }}">
+</div>
+
+<h2 class="section-title">Student Responses ({{ submissions|length }})</h2>
+{% if submissions %}
+<table class="data-table">
+  <thead><tr><th>Student</th><th>Submitted</th><th>Score</th><th></th></tr></thead>
+  <tbody>
+  {% for s in submissions %}
+    <tr>
+      <td>{{ s.student.name }} <span class="muted">({{ s.student.email }})</span></td>
+      <td>{{ s.submitted_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+      <td>{{ s.total_score }} / {{ exam.total_marks }}</td>
+      <td><a class="btn btn-link" href="{{ url_for('view_submission', submission_id=s.id) }}">View Details</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No students have submitted this exam yet.</p>
+{% endif %}
+{% endblock %}

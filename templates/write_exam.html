@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Write Exam{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Enter Exam Link or Code</h2>
+    <form method="POST">
+      <label>Exam Link / Code</label>
+      <input type="text" name="token" required placeholder="Paste the link or enter the code your teacher shared">
+      <button type="submit" class="btn btn-primary btn-block">Continue</button>
+    </form>
+    <p class="auth-switch"><a href="{{ url_for('student_dashboard') }}">&larr; Back to Dashboard</a></p>
+  </div>
+</div>
+<script>
+// Allow pasting a full URL - we only need the trailing token/code.
+document.querySelector('form').addEventListener('submit', function(e) {
+  const input = document.querySelector('input[name="token"]');
+  const val = input.value.trim();
+  const parts = val.split('/').filter(Boolean);
+  input.value = parts[parts.length - 1];
+});
+</script>
+{% endblock %}

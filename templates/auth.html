@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode|capitalize }} &mdash; {{ role|capitalize }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>{{ role|capitalize }} {{ 'Registration' if mode == 'register' else 'Login' }}</h2>
+    <form method="POST">
+      {% if mode == 'register' %}
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+      {% endif %}
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      {% if mode == 'register' %}
+      <label>Confirm Password</label>
+      <input type="password" name="confirm" required>
+      {% endif %}
+      <button type="submit" class="btn btn-primary btn-block">
+        {{ 'Create Account' if mode == 'register' else 'Login' }}
+      </button>
+    </form>
+    <p class="auth-switch">
+      {% if mode == 'register' %}
+        Already have an account? <a href="{{ url_for('login', role=role) }}">Login</a>
+      {% else %}
+        New here? <a href="{{ url_for('register', role=role) }}">Create an account</a>
+      {% endif %}
+    </p>
+    <p class="auth-switch"><a href="{{ url_for('index') }}">&larr; Back to home</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Teacher Dashboard</h1>
+  <a class="btn btn-primary" href="{{ url_for('create_exam') }}">+ Create Exam</a>
+</div>
+
+<h2 class="section-title">Your Exams</h2>
+{% if exams %}
+<div class="card-grid">
+  {% for exam in exams %}
+  <div class="exam-card">
+    <h3>{{ exam.title }}</h3>
+    <p class="muted">{{ exam.subject }}</p>
+    <p>{{ exam.questions|length }} questions &middot; {{ exam.total_marks }} marks</p>
+    <p class="muted small">Created {{ exam.created_at.strftime('%d %b %Y') }}</p>
+    <div class="card-actions">
+      <a class="btn btn-secondary" href="{{ url_for('exam_responses', exam_id=exam.id) }}">Responses ({{ exam.submissions|length }})</a>
+      <a class="btn btn-secondary" href="{{ url_for('exam_created', exam_id=exam.id) }}">Get Link</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">You haven't created any exams yet. Click "Create Exam" to get started.</p>
+{% endif %}
+{% endblock %}

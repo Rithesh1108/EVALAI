@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EvalAI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">EvalAI</a>
+  <nav>
+    {% if current_user.is_authenticated %}
+      <span class="user-chip">{{ current_user.name }} &middot; {{ current_user.role|capitalize }}</span>
+      {% if current_user.role == 'teacher' %}
+        <a href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+      {% else %}
+        <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">EvalAI &mdash; AI-powered answer evaluation</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

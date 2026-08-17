@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Exam Link{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>🎉 Exam Ready</h2>
+    <p><strong>{{ exam.title }}</strong> ({{ exam.subject }}) &mdash; {{ exam.questions|length }} questions, {{ exam.total_marks }} marks</p>
+    <p>Share this link with your students. They'll paste it (or its code) into their "Write Exam" screen.</p>
+    <div class="link-box">
+      <input type="text" readonly value="{{ exam_link }}" id="examLinkInput">
+      <button class="btn btn-secondary" onclick="copyLink()">Copy</button>
+    </div>
+    <p class="muted">Exam code: <strong>{{ exam.token }}</strong></p>
+    <a class="btn btn-primary btn-block" href="{{ url_for('teacher_dashboard') }}">Back to Dashboard</a>
+  </div>
+</div>
+<script>
+function copyLink() {
+  const el = document.getElementById('examLinkInput');
+  el.select();
+  el.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(el.value);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Create Exam{% endblock %}
+
+{% block content %}
+<h1>Create Exam</h1>
+
+<form method="POST" enctype="multipart/form-data" id="examForm">
+
+  <div class="form-row">
+    <div>
+      <label>Exam Title</label>
+      <input type="text" name="title" required placeholder="e.g. Data Structures Mid-Term">
+    </div>
+
+    <div>
+      <label>Subject</label>
+      <input type="text" name="subject" required placeholder="e.g. Data Structures">
+    </div>
+  </div>
+
+  <div class="bulk-hint">
+    <strong>Tip:</strong>
+    You can type the question and answer or upload images.
+    If the question requires a diagram, upload the reference diagram separately.
+  </div>
+
+  <div id="questionList"></div>
+
+  <button type="button" class="btn btn-secondary" id="addQuestionBtn">
+    + Add Question
+  </button>
+
+  <div class="total-marks-box">
+      Total Exam Marks :
+      <span id="totalMarks">0</span>
+  </div>
+
+  <button type="submit" class="btn btn-primary btn-block">
+      Finish & Generate Exam Link
+  </button>
+
+</form>
+
+<template id="questionTemplate">
+
+<div class="question-row">
+
+    <div class="question-row-head">
+        <h3>Question <span class="q-number">__NUM__</span></h3>
+
+        <button
+            type="button"
+            class="btn btn-link remove-question">
+            Remove
+        </button>
+
+    </div>
+
+    <label>Question Text</label>
+
+    <textarea
+        name="q_text[]"
+        rows="2"
+        placeholder="Type Question"></textarea>
+
+    <label>Question Image</label>
+
+    <input
+        type="file"
+        name="q_image[]"
+        accept="image/*">
+
+    <label>Reference Answer</label>
+
+    <textarea
+        name="a_text[]"
+        rows="2"
+        placeholder="Type Answer"></textarea>
+
+    <label>Reference Answer Image</label>
+
+    <input
+        type="file"
+        name="a_image[]"
+        accept="image/*">
+
+    <label>Reference Diagram</label>
+
+    <input
+        type="file"
+        name="d_image[]"
+        accept="image/*">
+
+    <hr>
+
+    <label>Theory Marks</label>
+
+    <input
+        type="number"
+        name="text_marks[]"
+        value="0"
+        min="0"
+        step="0.5">
+
+    <label>Diagram Marks</label>
+
+    <input
+        type="number"
+        name="diagram_marks[]"
+        value="0"
+        min="0"
+        step="0.5">
+
+    <label>Total Question Marks</label>
+
+    <input
+        type="number"
+        name="total_marks[]"
+        readonly
+        value="0">
+
+</div>
+
+</template>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/create_exam.js') }}"></script>
+{% endblock %}
